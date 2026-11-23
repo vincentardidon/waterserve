@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+  <title id="title">WaterServe, Calbayog City Water District</title>
+  <defs>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#45c5d4"/>
+      <stop offset="1" stop-color="#126397"/>
+    </linearGradient>
+    <path id="upperArc" d="M 82 256 A 174 174 0 0 1 430 256"/>
+    <path id="lowerArc" d="M 430 256 A 174 174 0 0 1 82 256"/>
+    <clipPath id="scene"><circle cx="256" cy="256" r="145"/></clipPath>
+  </defs>
+  <circle cx="256" cy="256" r="242" fill="#fff" stroke="#1b3768" stroke-width="10"/>
+  <circle cx="256" cy="256" r="188" fill="none" stroke="#1b3768" stroke-width="5"/>
+  <text fill="#1b3768" font-family="Arial,sans-serif" font-size="35" font-weight="800" letter-spacing="2.5">
+    <textPath href="#upperArc" startOffset="50%" text-anchor="middle">CALBAYOG CITY</textPath>
+  </text>
+  <text fill="#1b3768" font-family="Arial,sans-serif" font-size="31" font-weight="800" letter-spacing="2.5">
+    <textPath href="#lowerArc" startOffset="50%" text-anchor="middle">WATER DISTRICT</textPath>
+  </text>
+  <g clip-path="url(#scene)">
+    <rect x="110" y="110" width="292" height="292" fill="#fff"/>
+    <circle cx="255" cy="245" r="53" fill="#ffd543"/>
+    <g stroke="#ffd543" stroke-width="7" stroke-linecap="round">
+      <path d="M255 177v-17M221 185l-8-16M289 185l8-16M198 207l-15-9M312 207l15-9M187 238l-17-2M323 238l17-2"/>
+    </g>
+    <g fill="none" stroke="#335d7c" stroke-width="3" stroke-linecap="round">
+      <path d="M223 150q8-8 16 0m-4 15q8-8 16 0m23-12q8-8 16 0m-52 23q8-8 16 0m28 4q8-8 16 0"/>
+    </g>
+    <path d="M112 267q57-37 112-15t110 1q39-11 76 9v144H112z" fill="#1b3768"/>
+    <path d="M119 288q48-21 94-7t89 0q52-16 106 3v118H119z" fill="url(#sea)"/>
+    <g fill="#235f9a">
+      <path d="M137 155h51v42h-51z"/><path d="m131 155 31-31 32 31z" fill="#1b3768"/>
+    </g>
+    <g stroke="#1b3768" stroke-width="7" stroke-linecap="round" fill="none">
+      <path d="M139 198h47l11 60h-70zM139 203l49 48m0-48-49 48m-3-31h55"/>
+    </g>
+    <g fill="#1b3768" stroke="#1b3768" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M343 221v-39h19v67" fill="none"/>
+      <path d="M337 182h30v-15h-30zM333 164h38v-8h-38zM352 160v-9"/>
+      <path d="M341 221h30" fill="none"/>
+    </g>
+    <path d="M352 194c-8 11-9 16 0 22 8-6 7-11 0-22" fill="#35a7d2"/>
+    <path d="M278 273q-1-30 19-43 7 2 9 9 11 4 12 14 9 8 8 20z" fill="#285880"/>
+    <path d="M296 269v-25m-7 12 7-8m8 7 8-8" fill="none" stroke="#285880" stroke-width="5" stroke-linecap="round"/>
+    <path d="M112 321q38-11 74 0t74 0 74 0 74 0v82H112z" fill="#fff"/>
+    <path d="M112 328q38-11 74 0t74 0 74 0 74 0v68H112z" fill="url(#sea)"/>
+    <path d="M143 357q34-11 67 0t67 0 66 0m-169 17q34-11 67 0t67 0 66 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".9"/>
+  </g>
+  <rect x="18" y="244" width="476" height="66" rx="18" fill="#fff" stroke="#3b9bc8" stroke-width="5"/>
+  <rect x="25" y="251" width="462" height="52" rx="13" fill="#d9f3fb"/>
+  <text x="256" y="291" text-anchor="middle" font-family="Arial,sans-serif" font-size="43" font-weight="800" letter-spacing="-2">
+    <tspan fill="#40c1cf">Water</tspan><tspan fill="#1b3768">Serve</tspan>
+  </text>
+  <path d="M51 231c-13-21-12-32 0-45 13 14 14 26 0 45zm407 0c-13-21-12-32 0-45 13 14 14 26 0 45z" fill="#3399c7"/>
+</svg>

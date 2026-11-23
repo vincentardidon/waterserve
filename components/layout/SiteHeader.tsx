@@ -1,6 +1,5 @@
 "use client";
 import {
-  Droplets,
   LogOut,
   Menu,
   X,
@@ -39,7 +38,7 @@ export function SiteHeader({
           onClick={() => navigateTo(user ? user.role === "customer" ? "myreports" : "dashboard" : "home")}
         >
           <span className="brand-icon">
-            <Droplets size={26} />
+            <img src="/waterserve-mark.svg" alt="" />
           </span>
           <span>
             Water<span className="brand-light">Serve</span>
