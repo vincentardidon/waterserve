@@ -115,7 +115,11 @@ export function HomePage() {
               key={c.title}
             >
               <span className="service-icon">
-                <c.icon size={26} />
+                {c.title === "Report an issue" ? (
+                  <img src="/image.png" alt="WaterServe logo" />
+                ) : (
+                  <c.icon size={26} />
+                )}
               </span>
               <h3>{c.title}</h3>
               <p>{c.text}</p>

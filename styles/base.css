@@ -220,10 +220,13 @@ header {
   font-weight: 600;
 }
 .brand-icon {
-  width: 52px;
-  height: 52px;
-  display: block;
-  flex: 0 0 auto;
+  background: #e8f6fc;
+  color: #067db5;
+  width: 45px;
+  height: 45px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
 }
 .brand-icon img {
   display: block;

@@ -38,7 +38,7 @@ export function SiteHeader({
           onClick={() => navigateTo(user ? user.role === "customer" ? "myreports" : "dashboard" : "home")}
         >
           <span className="brand-icon">
-            <img src="/waterserve-mark.svg" alt="" />
+            <img src="/image.png" alt="" />
           </span>
           <span>
             Water<span className="brand-light">Serve</span>
