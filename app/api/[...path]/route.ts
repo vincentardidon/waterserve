@@ -51,7 +51,13 @@ export async function GET(request: NextRequest, context: { params: Promise<{ pat
     if (route === "reports") {
       const user = await getProfile(supabase);
       if (!user) return json({ error: "Please sign in to continue." }, 401);
-      const { data, error } = await supabase.from("incidents").select("*,incident_history(*)").order("created_at", { ascending: false });
+      const { data, error } = await supabase
+        .from("incidents")
+        .select("*,incident_history(*)")
+        .order("created_at", { ascending: false })
+        .order("id", { ascending: false })
+        .order("created_at", { ascending: true, referencedTable: "incident_history" })
+        .order("id", { ascending: true, referencedTable: "incident_history" });
       if (error) return json({ error: error.message }, 400);
       return json((data || []).map(toIncident));
     }
