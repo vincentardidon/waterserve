@@ -5,10 +5,11 @@ import type {
   TrackingResult,
   ReportNotification,
 } from "../lib/types";
-import { useEffect, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { exportIncidentCsv } from "../lib/export-incidents";
 import { clearReportDraft, waterServeRequest } from "../lib/water-serve-api";
-/** Coordinates navigation, form actions, polling, and browser preferences. */
+import { createSupabaseBrowserClient } from "../lib/supabase/browser";
+/** Coordinates navigation, form actions, live updates, and browser preferences. */
 export function useWaterServe() {
   // Navigation, sign-in state, and interface feedback.
   const [page, setPage] = useState("home");
@@ -73,6 +74,20 @@ export function useWaterServe() {
       throw e;
     }
   }
+  const loadReports = useCallback(async () => {
+    try {
+      const r = await waterServeRequest("reports");
+      setReports(r);
+      return r;
+    } catch (e: any) {
+      if (e.status === 401) {
+        setUser(null);
+        setPage("home");
+        setSelected(null);
+      }
+      throw e;
+    }
+  }, []);
   useEffect(() => {
     try {
       setRead(JSON.parse(localStorage.getItem("ws_read") || "[]"));
@@ -103,6 +118,58 @@ export function useWaterServe() {
       window.removeEventListener("waterserve:storage-change", refreshSession);
     };
   }, [user]);
+  useEffect(() => {
+    if (!user || user.role === "customer") return;
+
+    const supabase = createSupabaseBrowserClient();
+    let active = true;
+    let debounceTimer: number | undefined;
+
+    const refreshReports = () => {
+      if (debounceTimer) window.clearTimeout(debounceTimer);
+      debounceTimer = window.setTimeout(() => {
+        if (active && document.visibilityState === "visible") {
+          loadReports().catch((e) => {
+            if (active) setError(e.message);
+          });
+        }
+      }, 300);
+    };
+
+    const channel = supabase
+      .channel(`staff-reports-${user.id}`)
+      .on(
+        "postgres_changes",
+        { event: "*", schema: "public", table: "incidents" },
+        refreshReports,
+      )
+      .on(
+        "postgres_changes",
+        { event: "INSERT", schema: "public", table: "incident_history" },
+        refreshReports,
+      )
+      .subscribe((status) => {
+        if (status === "SUBSCRIBED") refreshReports();
+      });
+
+    const fallback = window.setInterval(refreshReports, 60000);
+    const refreshWhenVisible = () => {
+      if (document.visibilityState === "visible") refreshReports();
+    };
+    window.addEventListener("focus", refreshWhenVisible);
+    window.addEventListener("online", refreshWhenVisible);
+    document.addEventListener("visibilitychange", refreshWhenVisible);
+
+    return () => {
+      active = false;
+      if (debounceTimer) window.clearTimeout(debounceTimer);
+      window.clearInterval(fallback);
+      window.removeEventListener("focus", refreshWhenVisible);
+      window.removeEventListener("online", refreshWhenVisible);
+      document.removeEventListener("visibilitychange", refreshWhenVisible);
+      void supabase.removeChannel(channel);
+    };
+  }, [loadReports, user?.id, user?.role]);
   useEffect(() => {
     if (!user) return;
     const refresh = () =>

@@ -11,7 +11,11 @@ Requirements: Node.js 22.13 or newer.
    If you already ran an earlier copy of the schema, apply
    [`supabase/fixes/2026-11-11-fix-history-inserts.sql`](supabase/fixes/2026-11-11-fix-history-inserts.sql)
    and [`supabase/fixes/2026-11-11-require-customer-login.sql`](supabase/fixes/2026-11-11-require-customer-login.sql)
-   instead of rerunning the full schema.
+   instead of rerunning the full schema. Apply the history-ordering patch
+   [`supabase/fixes/2026-11-30-order-incident-history.sql`](supabase/fixes/2026-11-30-order-incident-history.sql)
+   and the live-update patch
+   [`supabase/fixes/2026-11-30-enable-staff-realtime.sql`](supabase/fixes/2026-11-30-enable-staff-realtime.sql)
+   as well.
 3. In Supabase **Authentication > Users**, create the first administrator account. Then run the final `update public.profiles...` statement in `schema.sql` with that account's email. Do not expose a public administrator setup form.
 4. Copy `.env.example` to `.env.local` and fill in the project URL, publishable key, and server-only secret key.
 5. In Supabase **Authentication > URL Configuration**, add `http://localhost:3000/reset-password` as a redirect URL.

@@ -42,7 +42,8 @@ create table public.incident_history (
 create index incidents_customer_id_idx on public.incidents(customer_id);
 create index incidents_assigned_to_idx on public.incidents(assigned_to);
 create index incidents_status_idx on public.incidents(status);
-create index incident_history_incident_id_idx on public.incident_history(incident_id, created_at);
+create index incidents_created_at_idx on public.incidents(created_at desc, id desc);
+create index incident_history_incident_id_idx on public.incident_history(incident_id, created_at, id);
 
 create or replace function public.is_admin()
 returns boolean language sql stable security definer set search_path = '' as $$
@@ -68,6 +69,22 @@ alter table public.incident_history enable row level security;
 
 revoke all on public.profiles, public.incidents, public.incident_history from anon, authenticated;
 grant select on public.profiles, public.incidents, public.incident_history to authenticated;
+
+-- Enable staff workspaces to receive live report and status changes.
+do $$
+begin
+  if not exists (select 1 from pg_publication where pubname = 'supabase_realtime') then
+    execute 'create publication supabase_realtime';
+  end if;
+  if not exists (select 1 from pg_publication_tables where pubname = 'supabase_realtime' and schemaname = 'public' and tablename = 'incidents') then
+    execute 'alter publication supabase_realtime add table public.incidents';
+  end if;
+  if not exists (select 1 from pg_publication_tables where pubname = 'supabase_realtime' and schemaname = 'public' and tablename = 'incident_history') then
+    execute 'alter publication supabase_realtime add table public.incident_history';
+  end if;
+end;
+$$;
+
 create policy profiles_select_own_or_admin on public.profiles for select to authenticated
   using (id = (select auth.uid()) or (select public.is_admin()));
 create policy incidents_select_authorized on public.incidents for select to authenticated
@@ -128,7 +145,7 @@ begin
     'report', jsonb_build_object('code', i.tracking_code, 'type', i.issue_type, 'description', i.description,
       'barangay', i.barangay, 'status', i.status, 'created', i.created_at, 'updated', i.updated_at),
     'history', coalesce((select jsonb_agg(jsonb_build_object('id', h.id, 'status', h.status,
-      'note', h.note, 'time', h.created_at) order by h.created_at) from public.incident_history h
+      'note', h.note, 'time', h.created_at) order by h.created_at asc, h.id asc) from public.incident_history h
       where h.incident_id = i.id and h.is_public), '[]'::jsonb)
   );
 end;
