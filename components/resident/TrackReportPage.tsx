@@ -99,17 +99,14 @@ export function TrackReportPage({
             <div>
               <h3>Update history</h3>
               <div className="timeline">
-                {tracked.history
-                  .slice()
-                  .reverse()
-                  .map((h: any) => (
-                    <div key={h.id}>
-                      <i />
-                      <strong>{h.status}</strong>
-                      <small>{formatTimestamp(h.time)}</small>
-                      <p>{h.note}</p>
-                    </div>
-                  ))}
+                {tracked.history.map((h: any) => (
+                  <div key={h.id}>
+                    <i />
+                    <strong>{h.status}</strong>
+                    <small>{formatTimestamp(h.time)}</small>
+                    <p>{h.note}</p>
+                  </div>
+                ))}
               </div>
             </div>
           </div>
