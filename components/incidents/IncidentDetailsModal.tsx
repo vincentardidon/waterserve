@@ -203,19 +203,16 @@ export function IncidentDetailsModal({
           )}
           <h3 className="history-title">Activity history</h3>
           <div className="timeline">
-            {selected.history
-              .slice()
-              .reverse()
-              .map((h: any) => (
-                <div key={h.id}>
-                  <i />
-                  <strong>{h.status}</strong>
-                  <small>
-                    {formatTimestamp(h.time)} · {h.actor}
-                  </small>
-                  <p>{h.note}</p>
-                </div>
-              ))}
+            {selected.history.map((h: any) => (
+              <div key={h.id}>
+                <i />
+                <strong>{h.status}</strong>
+                <small>
+                  {formatTimestamp(h.time)} · {h.actor}
+                </small>
+                <p>{h.note}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
