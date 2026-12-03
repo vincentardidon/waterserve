@@ -146,7 +146,26 @@ export function useWaterServe() {
       .on(
         "postgres_changes",
         { event: "INSERT", schema: "public", table: "incident_history" },
-        refreshReports,
+        (payload) => {
+          const entry = payload.new;
+          setReports((current) => current.map((report) => {
+            if (report.id !== entry.incident_id) return report;
+            const newItem = {
+              id: entry.id,
+              status: entry.status,
+              note: entry.note,
+              time: entry.created_at,
+              actor: entry.actor_name || "WaterServe staff",
+            };
+            const history = [newItem, ...report.history].sort(
+              (a, b) =>
+                Date.parse(b.time) - Date.parse(a.time) ||
+                b.id.localeCompare(a.id),
+            );
+            return { ...report, history };
+          }));
+          refreshReports();
+        },
       )
       .subscribe((status) => {
         if (status === "SUBSCRIBED") refreshReports();
