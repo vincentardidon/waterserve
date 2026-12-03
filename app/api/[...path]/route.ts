@@ -56,8 +56,8 @@ export async function GET(request: NextRequest, context: { params: Promise<{ pat
         .select("*,incident_history(*)")
         .order("created_at", { ascending: false })
         .order("id", { ascending: false })
-        .order("created_at", { ascending: true, referencedTable: "incident_history" })
-        .order("id", { ascending: true, referencedTable: "incident_history" });
+        .order("created_at", { ascending: false, referencedTable: "incident_history" })
+        .order("id", { ascending: false, referencedTable: "incident_history" });
       if (error) return json({ error: error.message }, 400);
       return json((data || []).map(toIncident));
     }
