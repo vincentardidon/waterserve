@@ -15,7 +15,9 @@ Requirements: Node.js 22.13 or newer.
    [`supabase/fixes/2026-11-30-order-incident-history.sql`](supabase/fixes/2026-11-30-order-incident-history.sql)
    and the live-update patch
    [`supabase/fixes/2026-11-30-enable-staff-realtime.sql`](supabase/fixes/2026-11-30-enable-staff-realtime.sql)
-   as well.
+   as well. If you already applied the earlier history-ordering patch, apply
+   [`supabase/fixes/2026-12-03-newest-history-first.sql`](supabase/fixes/2026-12-03-newest-history-first.sql)
+   to switch to newest-first history.
 3. In Supabase **Authentication > Users**, create the first administrator account. Then run the final `update public.profiles...` statement in `schema.sql` with that account's email. Do not expose a public administrator setup form.
 4. Copy `.env.example` to `.env.local` and fill in the project URL, publishable key, and server-only secret key.
 5. In Supabase **Authentication > URL Configuration**, add `http://localhost:3000/reset-password` as a redirect URL.

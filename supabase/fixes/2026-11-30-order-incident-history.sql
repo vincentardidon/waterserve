@@ -1,9 +1,9 @@
--- Apply to an existing Supabase project to sort incident history by timestamp.
+-- Apply to an existing Supabase project to sort incident history newest first.
 -- New incident reports are ordered by created_at in the application API.
 
 drop index if exists public.incident_history_incident_id_idx;
 create index incident_history_incident_id_idx
-  on public.incident_history(incident_id, created_at, id);
+  on public.incident_history(incident_id, created_at desc, id desc);
 
 create index if not exists incidents_created_at_idx
   on public.incidents(created_at desc, id desc);
@@ -25,7 +25,7 @@ begin
     'report', jsonb_build_object('code', i.tracking_code, 'type', i.issue_type, 'description', i.description,
       'barangay', i.barangay, 'status', i.status, 'created', i.created_at, 'updated', i.updated_at),
     'history', coalesce((select jsonb_agg(jsonb_build_object('id', h.id, 'status', h.status,
-      'note', h.note, 'time', h.created_at) order by h.created_at asc, h.id asc)
+      'note', h.note, 'time', h.created_at) order by h.created_at desc, h.id desc)
       from public.incident_history h where h.incident_id = i.id and h.is_public), '[]'::jsonb)
   );
 end;
